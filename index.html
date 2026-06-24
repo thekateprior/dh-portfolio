@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kate Prior — Digital Humanities Portfolio</title>
+<meta name="description" content="Portfolio of Kate Prior — Digital Humanities scholar, educator, and media researcher at the University of Central Florida." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Pastel palette pulled from the illustrated portrait */
+    --cream:      #fbf3ea;   /* warm paper background */
+    --cream-deep: #f3e6d8;
+    --sage:       #a7bd95;   /* the green sweater */
+    --sage-deep:  #7f9a6c;
+    --peach:      #f4cba6;   /* strawberry-blonde hair */
+    --peach-soft: #fbe3cf;
+    --rose:       #e7b3ac;   /* soft cheek blush */
+    --rose-soft:  #f6dcd8;
+    --lilac:      #cdc1dd;
+    --ink:        #4a4039;   /* warm dark brown, like the portrait bg */
+    --ink-soft:   #6f635a;
+    --line:       #e8d8c8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--rose-soft) 0, transparent 38%),
+      radial-gradient(circle at 88% 12%, var(--peach-soft) 0, transparent 40%),
+      radial-gradient(circle at 78% 85%, #e2ecd9 0, transparent 42%);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--sage-deep); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ---- Hero ---- */
+  header.hero {
+    text-align: center;
+    padding: 64px 24px 40px;
+  }
+  .avatar {
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #fff;
+    box-shadow: 0 12px 32px rgba(122, 99, 80, .22);
+    background: var(--sage);
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    margin: 22px 0 4px;
+    letter-spacing: .5px;
+  }
+  .nee { color: var(--ink-soft); font-style: italic; font-size: 1.05rem; }
+  .tagline {
+    margin: 14px auto 18px;
+    max-width: 540px;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+  }
+  .contact {
+    display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .chip {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: .95rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(122, 99, 80, .08);
+  }
+  .credit { margin-top: 14px; font-size: .82rem; color: var(--ink-soft); font-style: italic; }
+
+  /* ---- Cards / sections ---- */
+  section.card {
+    background: rgba(255, 255, 255, .72);
+    backdrop-filter: blur(2px);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 34px 38px;
+    margin: 22px 0;
+    box-shadow: 0 10px 30px rgba(122, 99, 80, .07);
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0 0 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2 .dot {
+    width: 14px; height: 14px; border-radius: 50%; flex: none;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.6);
+  }
+  .c-sage  .dot { background: var(--sage); }
+  .c-peach .dot { background: var(--peach); }
+  .c-rose  .dot { background: var(--rose); }
+  .c-lilac .dot { background: var(--lilac); }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.12rem;
+    margin: 22px 0 10px;
+    color: var(--sage-deep);
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ---- Education table ---- */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  th, td { text-align: left; padding: 12px 14px; vertical-align: top; }
+  thead th {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .8px;
+    color: var(--ink-soft); border-bottom: 2px solid var(--line);
+  }
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  td strong { font-weight: 700; }
+
+  .diss {
+    margin-top: 16px;
+    background: var(--peach-soft);
+    border-left: 4px solid var(--peach);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 18px;
+    font-style: italic;
+  }
+
+  /* ---- Lists ---- */
+  ul.clean { list-style: none; margin: 0; padding: 0; }
+  ul.clean li {
+    position: relative;
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px dashed var(--line);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 4px; top: 19px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--rose);
+  }
+  .meta { color: var(--ink-soft); font-size: .92rem; }
+  .role { font-weight: 700; }
+
+  /* ---- Course pills ---- */
+  .pills { display: flex; flex-wrap: wrap; gap: 9px; margin: 6px 0 4px; }
+  .pill {
+    background: var(--sage); color: #fff;
+    border-radius: 12px; padding: 7px 13px;
+    font-size: .9rem; font-weight: 600;
+  }
+  .pill .code {
+    background: rgba(255,255,255,.28); border-radius: 6px;
+    padding: 1px 6px; margin-right: 7px; font-weight: 700;
+  }
+  .pill.alt { background: var(--lilac); color: var(--ink); }
+  .pill.alt .code { background: rgba(255,255,255,.45); }
+
+  /* ---- Citations ---- */
+  .cite { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .cite:last-child { border-bottom: none; }
+  .cite .title { font-style: italic; }
+
+  /* ---- Award tags ---- */
+  .yr {
+    display: inline-block; background: var(--rose); color: #fff;
+    border-radius: 8px; padding: 2px 10px; font-weight: 700;
+    font-size: .85rem; margin-right: 8px;
+  }
+
+  /* ---- Documents ---- */
+  .docs { display: flex; flex-wrap: wrap; gap: 14px; }
+  .doc {
+    flex: 1 1 240px;
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 18px; padding: 16px 20px;
+    box-shadow: 0 6px 16px rgba(122, 99, 80, .08);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .doc:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(122, 99, 80, .14); text-decoration: none; }
+  .doc .ic {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    display: grid; place-items: center; font-size: 1.3rem;
+    background: var(--peach-soft);
+  }
+  .doc b { display: block; color: var(--ink); font-family: 'Fraunces', serif; }
+  .doc span { font-size: .85rem; color: var(--ink-soft); }
+
+  footer {
+    text-align: center; color: var(--ink-soft);
+    font-size: .85rem; padding: 30px 16px 0;
+  }
+
+  @media (max-width: 560px) {
+    section.card { padding: 26px 22px; border-radius: 20px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr { padding: 10px 0; }
+    td { padding: 3px 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <img class="avatar" src="assets/avatar.png" alt="Illustrated portrait of Kate Prior" />
+    <h1>Kate Prior</h1>
+    <div class="nee">née Kathryn Loesel</div>
+    <p class="tagline">Digital Humanities scholar, educator, and media researcher exploring fan communities, adaptation, and digital culture.</p>
+    <div class="contact">
+      <span class="chip">📍 Orlando, Florida</span>
+      <a class="chip" href="mailto:ka118757@ucf.edu">✉️ ka118757@ucf.edu</a>
+    </div>
+    <div class="credit">Portrait illustration by akówka</div>
+  </header>
+
+  <div class="wrap">
+
+    <section class="card c-rose">
+      <h2><span class="dot"></span>About</h2>
+      <p>I am a doctoral candidate in <strong>Texts and Technology: Digital Humanities</strong> at the University of Central Florida, where my work sits at the intersection of fan studies, media criticism, and digital culture. My research explores how fan communities perceive, remix, and negotiate meaning around adaptations of beloved characters — from Superman to Spider-Man — and how those perceptions speak to broader questions of authorship, identity, and industry practice.</p>
+      <p>Alongside my scholarship, I am a dedicated, learning-centered educator. I have taught for eight semesters across UCF's Department of English and Games and Interactive Media in face-to-face, hybrid, and online formats, and in 2026 I was honored with UCF's <strong>Excellence in Graduate Student Teaching Award</strong>.</p>
+    </section>
+
+    <section class="card c-sage">
+      <h2><span class="dot"></span>Education</h2>
+      <table>
+        <thead>
+          <tr><th>Degree</th><th>Field</th><th>Institution</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ph.D.</strong> <em>(forthcoming)</em></td>
+            <td>Texts &amp; Technology: Digital Humanities</td>
+            <td>University of Central Florida</td>
+            <td class="meta">Anticipated Aug 2027</td>
+          </tr>
+          <tr>
+            <td><strong>M.A.</strong></td>
+            <td>Film Theory and Criticism</td>
+            <td>Central Michigan University</td>
+            <td class="meta">May 2021</td>
+          </tr>
+          <tr>
+            <td><strong>B.A.A.</strong></td>
+            <td>Broadcast and Cinematic Arts</td>
+            <td>Central Michigan University</td>
+            <td class="meta">May 2018</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="diss"><strong>Dissertation</strong> — "Your Choices, Your Actions: Fan Perceptions of Superman Adaptations, Communities, and Industry Practices."</div>
+    </section>
+
+    <section class="card c-peach">
+      <h2><span class="dot"></span>Experience</h2>
+      <ul class="clean">
+        <li><span class="role">Graduate Teaching Associate</span>, Department of English — University of Central Florida<br><span class="meta">2025–2026</span></li>
+        <li><span class="role">Graduate Research Associate</span>, Veterans Legacy Program — Federal VA / National Cemetery Administration grant, Dept. of History, University of Central Florida<br><span class="meta">2023–Present</span></li>
+        <li><span class="role">Graduate Teaching Associate</span>, Games and Interactive Media — University of Central Florida<br><span class="meta">2022–2024</span></li>
+        <li><span class="role">Graduate Research Associate</span>, Center for Humanities and Digital Research — University of Central Florida<br><span class="meta">2022–2023</span></li>
+        <li><span class="role">Student Lab Instructor</span>, School of Broadcast and Cinematic Arts — Central Michigan University<br><span class="meta">2019–2021</span></li>
+      </ul>
+    </section>
+
+    <section class="card c-lilac">
+      <h2><span class="dot"></span>Teaching</h2>
+      <h3>University of Central Florida</h3>
+      <div class="pills">
+        <span class="pill"><span class="code">DIG2000</span>Introduction to Digital Media</span>
+        <span class="pill"><span class="code">DIG2030</span>Digital Video Fundamentals</span>
+        <span class="pill"><span class="code">DIG3024</span>Digital Cultures and Narratives</span>
+        <span class="pill"><span class="code">ENC4415</span>Digital Rhetorics and the Modern Dialectic</span>
+      </div>
+      <h3>Central Michigan University</h3>
+      <div class="pills">
+        <span class="pill alt"><span class="code">BCA223</span>Introduction to Video Production</span>
+      </div>
+    </section>
+
+    <section class="card c-sage">
+      <h2><span class="dot"></span>Publications</h2>
+      <div class="cite">
+        Prior, Kate. 2025. "Daddy Issues/Daddy Kink: Remixing Masculine Authority in Spider-Man Fan Fiction." <span class="title">Transformative Works and Cultures</span>, no. 45.
+        <a href="https://doi.org/10.3983/twc.2025.2673">doi.org/10.3983/twc.2025.2673</a>
+      </div>
+    </section>
+
+    <section class="card c-rose">
+      <h2><span class="dot"></span>Conferences</h2>
+      <h3>International</h3>
+      <div class="cite">Prior, Kate. 2025. "Who's White Baby is That: The Reproduction of Damian Wayne." <span class="title">Console-ing Passions Conference</span>, Atlanta, GA.</div>
+      <div class="cite">Prior, Kate. 2024. "He's So Babygirl: Fans' Perceptions of Superman in <span class="title">My Adventures with Superman</span>." <span class="title">Fan Studies Network North America Conference</span>, Online.</div>
+      <div class="cite">Loesel, Kathryn. 2023. "The Hierarchy of Power is Changing: James Gunn and the Rebirth of DC Studios." <span class="title">Fan Studies Network North America Conference</span>, Online.</div>
+      <div class="cite">Loesel, Kathryn. 2023. "Will They or Won't They: Queerbaiting and Authorial Intent in <span class="title">Sherlock</span> and <span class="title">Hannibal</span>." <span class="title">Society for Cinema and Media Studies Conference</span>, Denver, CO.</div>
+      <h3>Regional</h3>
+      <div class="cite">Prior, Kate, Sarah Bousfield, and James Stoddard. 2024. "Community, Collaboration, and Commemoration: Veterans of the Global War on Terror." <span class="title">Digitorium</span>, University of Alabama, Online.</div>
+    </section>
+
+    <section class="card c-peach">
+      <h2><span class="dot"></span>Awards &amp; Professional Development</h2>
+      <ul class="clean">
+        <li><span class="yr">2026</span>Excellence in Graduate Student Teaching Award, College of Arts and Humanities, University of Central Florida.</li>
+        <li><span class="yr">2026</span><em>(forthcoming)</em> Building a Digital Humanities Generative AI Learning Community — redesigning a UCF course to integrate AI literacy. Federal grant through the National Endowment for the Humanities.</li>
+      </ul>
+    </section>
+
+    <section class="card c-lilac">
+      <h2><span class="dot"></span>Teaching Philosophy</h2>
+      <p>I design my courses around diverse learning strategies that meet students where they are. I draw on formative and summative assessment to monitor and support student progress, and I intentionally build inclusion into curriculum design so that student diversity enriches — rather than merely coexists within — the learning environment. My scholarship keeps me current in my discipline and grounds my pedagogy in the scholarship of teaching and learning.</p>
+    </section>
+
+    <section class="card c-sage">
+      <h2><span class="dot"></span>Documents</h2>
+      <div class="docs">
+        <a class="doc" href="Prior%202026%20CV.pdf">
+          <span class="ic">📄</span>
+          <span><b>Curriculum Vitae</b><span>PDF · full academic record</span></span>
+        </a>
+        <a class="doc" href="PriorCL_VC.pdf">
+          <span class="ic">✉️</span>
+          <span><b>Cover Letter</b><span>PDF · teaching &amp; philosophy</span></span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Kate Prior · Built as a digital humanities portfolio · Portrait by akówka
+    </footer>
+
+  </div>
+</body>
+</html>
